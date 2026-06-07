@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompeteSphere | Premium SWOT & Competitive Intelligence Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Radial Ambient Glowing Blobs -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <i data-lucide="shield-check" class="logo-icon"></i>
+                <span class="logo-text">CompeteSphere</span>
+                <span class="logo-badge">PRO v2.4</span>
+            </div>
+            <div class="meta-tag">
+                <i data-lucide="sparkles" class="icon-sparkle"></i>
+                <span>Competitive SWOT Intelligence</span>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Hub -->
+    <main class="main-content">
+        
+        <!-- Hero Section featuring Primary App profile -->
+        <section class="hero-section">
+            <div class="hero-card glass-panel fade-in">
+                <div class="hero-left">
+                    <span class="tag-accent" id="hero-app-tagline">Music Streaming Industry Leader</span>
+                    <h1 id="hero-app-title">SWOT & Competitive Analysis: Spotify</h1>
+                    <p class="lead-text" id="hero-app-desc">
+                        Spotify remains the world's most popular audio streaming service. However, it faces intense pressure from deep-pocketed tech giants offering lossless audio tiers and integrated video-audio ecosystems.
+                    </p>
+                    
+                    <!-- App Head-to-Head Pills -->
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                        <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">VS. COMPETITORS:</span>
+                        <span class="score-badge" style="background: rgba(255,255,255,0.06); font-size: 0.8rem;" id="comp-pill-1">Apple Music</span>
+                        <span class="score-badge" style="background: rgba(255,255,255,0.06); font-size: 0.8rem;" id="comp-pill-2">YouTube Music</span>
+                    </div>
+                    <!-- Mini Live Stats Matrix -->
+                    <div class="app-meta-grid">
+                        <div class="meta-stat">
+                            <span class="meta-stat-lbl">Est. Market Value</span>
+                            <span class="meta-stat-val" id="stat-marketcap">$84.2 Billion</span>
+                        </div>
+                        <div class="meta-stat">
+                            <span class="meta-stat-lbl">Active Users</span>
+                            <span class="meta-stat-val" id="stat-users">615 Million</span>
+                        </div>
+                        <div class="meta-stat">
+                            <span class="meta-stat-lbl">Global Market Share</span>
+                            <span class="meta-stat-val" id="stat-share">31.7%</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Side: Interactive Switcher Panel -->
+                <div class="hero-right">
+                    <div class="selector-box">
+                        <h3><i data-lucide="layers"></i> Choose Target App</h3>
+                        <div class="selector-buttons">
+                            <button class="selector-btn active" data-app="spotify">
+                                <span class="selector-btn-left">
+                                    <i data-lucide="music"></i>
+                                    <span>Spotify (Music)</span>
+                                </span>
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                            <button class="selector-btn" data-app="uber">
+                                <span class="selector-btn-left">
+                                    <i data-lucide="car"></i>
+                                    <span>Uber (Mobility)</span>
+                                </span>
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                            <button class="selector-btn" data-app="airbnb">
+                                <span class="selector-btn-left">
+                                    <i data-lucide="home"></i>
+                                    <span>Airbnb (Homestay)</span>
+                                </span>
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Dynamic SWOT Board & Interactive Detail Panel -->
+        <section class="section-dashboard">
+            <div class="section-title">
+                <h2>Interactive SWOT Matrix</h2>
+                <p>Select any strategic quadrant below to reveal the full comparison vector on the right panel.</p>
+            </div>
+            
+            <div class="swot-layout">
+                <!-- Left: 2x2 SWOT grid -->
+                <div class="swot-grid" id="swot-grid-container">
+                    <!-- Loaded dynamically via app.js -->
+                </div>
+                <!-- Right: Active detail column -->
+                <div class="swot-detail-panel glass-panel" id="swot-detail-panel">
+                    <!-- Rendered dynamically on click -->
+                </div>
+            </div>
+        </section>
+        <!-- Competitor Performance Scorecard Matrix -->
+        <section class="section-matrix">
+            <div class="section-title">
+                <h2>Competitor Scorecard</h2>
+                <p>Granular operational ratings scaled 1-100 against direct niche rivals.</p>
+            </div>
+            <div class="matrix-card glass-panel">
+                <div class="matrix-overflow">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Operational Dimension</th>
+                                <th id="matrix-th-app">Spotify</th>
+                                <th id="matrix-th-comp1">Apple Music</th>
+                                <th id="matrix-th-comp2">YouTube Music</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-tbody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- Missing Feature Gap Spotlight Panel -->
+        <section class="section-gap">
+            <div class="section-title">
+                <h2>Strategic Feature Gap Spotlight</h2>
+                <p>Identified high-impact product elements missing from the platform's current design.</p>
+            </div>
+            <div class="gap-card glass-panel">
+                <div class="gap-grid">
+                    <div class="gap-left">
+                        <span class="gap-tag" id="gap-tag">AUDIO FIDELITY & SOCIAL CO-LISTENING</span>
+                        <h3 id="gap-title">True Lossless Hi-Fi & Synchronized Group Jam Lounges</h3>
+                        <p class="lead-text" id="gap-desc" style="font-size: 0.95rem; margin-bottom: 1.5rem;">
+                            While Apple Music and Amazon Music offer spatial audio and high-resolution lossless audio (up to 24-bit/192kHz) at no extra cost to all standard subscribers, Spotify still relies on compressed 320kbps streams. Furthermore, Spotify's group sessions are limited to basic playlist queuing, missing out on rich synchronous social listening rooms where users can interact via voice, text, or reactive emojis in real-time.
+                        </p>
+                        
+                        <div class="gap-analysis-points" id="gap-points-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    <!-- Right Side: Feasibility & Demand Index -->
+                    <div class="gap-right">
+                        <div class="gap-metric-card">
+                            <h4>Feature Opportunity Index</h4>
+                            <div class="gap-metrics-grid">
+                                <div class="gap-metric-item">
+                                    <div class="gap-metric-lbl">
+                                        <span>User Demand Priority</span>
+                                        <span id="val-demand">88%</span>
+                                    </div>
+                                    <div class="gap-metric-bar">
+                                        <div class="gap-metric-fill" id="fill-demand"></div>
+                                    </div>
+                                </div>
+                                <div class="gap-metric-item">
+                                    <div class="gap-metric-lbl">
+                                        <span>Build / Engineering Complexity</span>
+                                        <span id="val-complexity">65%</span>
+                                    </div>
+                                    <div class="gap-metric-bar">
+                                        <div class="gap-metric-fill" id="fill-complexity"></div>
+                                    </div>
+                                </div>
+                                <div class="gap-metric-item">
+                                    <div class="gap-metric-lbl">
+                                        <span>Strategic Market Impact</span>
+                                        <span id="val-impact">92%</span>
+                                    </div>
+                                    <div class="gap-metric-bar">
+                                        <div class="gap-metric-fill" id="fill-impact"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Interactive 3-Month Visual Product Roadmap -->
+        <section class="section-roadmap" id="section-roadmap">
+            <div class="section-title">
+                <h2>Visual Product Launch Roadmap</h2>
+                <p>Interactive 3-month timeline tracking dev milestones and MoSCoW prioritization (Must, Should, Could, Won't).</p>
+            </div>
+            <div class="roadmap-card glass-panel">
+                <!-- Priority Filters -->
+                <div class="roadmap-filters">
+                    <button class="moscow-btn active" data-priority="all">
+                        <i data-lucide="filter"></i>
+                        <span>Show All Features</span>
+                    </button>
+                    <button class="moscow-btn" data-priority="must">
+                        <i data-lucide="shield-alert" style="color: var(--color-must);"></i>
+                        <span>Must Have</span>
+                    </button>
+                    <button class="moscow-btn" data-priority="should">
+                        <i data-lucide="check-circle" style="color: var(--color-should);"></i>
+                        <span>Should Have</span>
+                    </button>
+                    <button class="moscow-btn" data-priority="could">
+                        <i data-lucide="help-circle" style="color: var(--color-could);"></i>
+                        <span>Could Have</span>
+                    </button>
+                    <button class="moscow-btn" data-priority="wont">
+                        <i data-lucide="x-circle" style="color: var(--color-wont);"></i>
+                        <span>Won't Have</span>
+                    </button>
+                </div>
+                <!-- Gantt Chart Container -->
+                <div class="gantt-chart">
+                    <div class="gantt-header">
+                        <div class="gantt-header-col feature-col">Feature / Task</div>
+                        <div class="gantt-header-col">Month 1: Foundation & Specs</div>
+                        <div class="gantt-header-col">Month 2: Integration & Alpha</div>
+                        <div class="gantt-header-col">Month 3: QA & Store Release</div>
+                    </div>
+                    <div id="gantt-rows-container">
+                        <!-- Populated dynamically via app.js -->
+                    </div>
+                </div>
+                <!-- Milestones Dashboard -->
+                <div class="milestones-container">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 1rem; color: white;">
+                        <i data-lucide="milestone" style="color: var(--accent); vertical-align: middle; margin-right: 0.25rem;"></i>
+                        Development Milestones
+                    </h3>
+                    <div class="milestones-board" id="milestones-board-container">
+                        <!-- Populated dynamically via app.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Custom SWOT Analysis & Competitive Builder Wizard -->
+        <section class="section-builder">
+            <div class="builder-card glass-panel">
+                <div class="builder-header">
+                    <h3><i data-lucide="plus-circle" style="color: var(--accent); vertical-align: middle; margin-right: 0.25rem;"></i> Custom SWOT Intelligence Builder</h3>
+                    <p>Map your own product ideas! Populate the competitive metrics below to render a live interactive dashboard instantly.</p>
+                </div>
+                <form class="builder-form" id="builder-form">
+                    <div class="form-row grid-3">
+                        <div class="form-group">
+                            <label for="custom-app-name">Primary Product / App Name</label>
+                            <input type="text" id="custom-app-name" placeholder="e.g., Netflix" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-comp1">Competitor #1 Name</label>
+                            <input type="text" id="custom-comp1" placeholder="e.g., Disney+" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-comp2">Competitor #2 Name</label>
+                            <input type="text" id="custom-comp2" placeholder="e.g., Amazon Prime" required>
+                        </div>
+                    </div>
+                    <div class="form-row grid-3">
+                        <div class="form-group">
+                            <label for="custom-marketcap">Est. Market Value / Funding</label>
+                            <input type="text" id="custom-marketcap" placeholder="e.g., $210 Billion">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-users">Active User Base</label>
+                            <input type="text" id="custom-users" placeholder="e.g., 260 Million">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-share">Estimated Market Share</label>
+                            <input type="text" id="custom-share" placeholder="e.g., 42%">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="custom-desc">Executive Brand Description</label>
+                        <textarea id="custom-desc" rows="2" placeholder="Provide a brief strategic summary of this product's current standing." required></textarea>
+                    </div>
+                    <!-- SWOT quadrants specification -->
+                    <div class="builder-form-section">
+                        <h4><i data-lucide="clipboard-list" style="color: var(--color-opportunity);"></i> Core SWOT Elements</h4>
+                        <div class="form-row grid-2" style="margin-bottom: 1.25rem;">
+                            <div class="form-group">
+                                <label for="custom-strength-txt">Primary Strength Description</label>
+                                <input type="text" id="custom-strength-txt" placeholder="e.g., Unrivaled catalogue of high-budget original content." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="custom-weakness-txt">Primary Weakness Description</label>
+                                <input type="text" id="custom-weakness-txt" placeholder="e.g., Highly expensive subscription costs and password crackdown." required>
+                            </div>
+                        </div>
+                        <div class="form-row grid-2">
+                            <div class="form-group">
+                                <label for="custom-opp-txt">Primary Opportunity Description</label>
+                                <input type="text" id="custom-opp-txt" placeholder="e.g., Live sports integration and cloud-gaming platform launch." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="custom-threat-txt">Primary Threat Description</label>
+                                <input type="text" id="custom-threat-txt" placeholder="e.g., Free ad-supported video alternatives like YouTube siphoning screen-time." required>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Missing Feature Gap specifications -->
+                    <div class="builder-form-section">
+                        <h4><i data-lucide="alert-circle" style="color: var(--color-threat);"></i> Feature Gap Highlight</h4>
+                        <div class="form-row grid-2">
+                            <div class="form-group">
+                                <label for="custom-gap-title">Identified Feature Gap Name</label>
+                                <input type="text" id="custom-gap-title" placeholder="e.g., Immersive Virtual Watch Party Rooms" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="custom-gap-desc">Gap Operational Impact Detail</label>
+                                <input type="text" id="custom-gap-desc" placeholder="e.g., Customers migrate to third-party browser add-ons to sync viewing parties." required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">
+                            <i data-lucide="check"></i>
+                            <span>Generate Competitive Suite</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- Footer Disclaimer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 CompeteSphere. Market estimates and intelligence points curated for tactical UX design and product positioning.</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
